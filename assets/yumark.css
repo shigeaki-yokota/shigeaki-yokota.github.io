@@ -1,0 +1,109 @@
+/* The drawing and the accessible MathML occupy one position. The page
+   contains only the glyphs used here, with no external font requests. */
+.yu-display {
+  display: block; container-type: inline-size; overflow-x: auto; padding: .48rem 0;
+  margin-block: 1.2rem; text-align: start; color: inherit; break-inside: avoid;
+}
+.yu-set {
+  display: grid; inline-size: max-content; grid-template-columns: max-content max-content;
+  row-gap: .68em; align-items: baseline; margin-inline: auto; line-height: 1;
+  font-size: 1.21rem;
+}
+.yu-four { grid-template-columns: repeat(4, max-content) }
+.yu-lhs { grid-column: 1; justify-self: end }
+.yu-rhs { grid-column: 2; justify-self: start; padding-inline-start: .278em }
+.yu-lhs2 { grid-column: 3; padding-inline-start: 1.2em; justify-self: end }
+.yu-rhs2 { grid-column: 4; padding-inline-start: .278em }
+.yu-both { grid-column: 1 / -1; justify-self: center }
+[data-formula], .yu-piece { display: inline-block; position: relative; line-height: 0; white-space: nowrap; cursor: text }
+/* Even a zero-width MathML box can add intrinsic width in Firefox. */
+[data-formula] > math {
+  position: absolute; left: 0; top: 0; display: inline-block; width: 0; height: 0;
+  overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+[data-formula] > math * { display: inline }
+/* A single line of selectable text shares the SVG's advance. Keep it in
+   the line box so a paragraph copies with no breaks around inline math.
+   WebKit drops text from a clipped zero-height box, so keep 1px and
+   offset it in the margin. */
+.yu-text {
+  display: inline-block; position: relative; width: 100%; margin-inline-end: -100%;
+  height: 1px; margin-bottom: -1px;
+  vertical-align: baseline; container-type: inline-size; white-space: pre; line-height: 0;
+  direction: ltr; text-align: left; text-indent: 0;
+  overflow-x: clip; overflow-y: visible; overflow-clip-margin: 1px;
+  word-spacing: 0; color: transparent; -webkit-user-select: text; user-select: text; cursor: text; forced-color-adjust: none;
+}
+/* Compress only the selection text to minimize fallback font differences.
+   Leave the caret up to 46% of a cell (4.2px) at the start and 1.5px
+   at the end for drags along the rounded edges of the responsive SVG.
+   The two negative margins cancel the line height without removing
+   the text from inline selection in Chromium. */
+.yu-text > span {
+  --yu-start: min(420px,4600cqi / var(--n));
+  display: inline-block; position: relative; top: var(--dy,0em);
+  margin-top: -.89em; margin-bottom: -.26em;
+  width: calc(10000% + 150px); height: 1.15em; font: 1em/1.15 monospace;
+  text-indent: var(--yu-start); letter-spacing: calc((10000cqi - var(--yu-start)) / var(--n) - 1ch);
+  transform-origin: 0 50%; transform: scale(.01,var(--sy,1)); -webkit-user-select: text; user-select: text;
+}
+.yu-text > span::selection { color: transparent; background: rgba(78,146,236,.4) }
+main [data-formula] svg[aria-hidden] {
+  display: inline; margin: 0; padding: 0; max-width: none; overflow: visible; fill: currentColor;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+.yu-inline { margin-inline: .065em; font-size: 1.075em; max-inline-size: 100% }
+main .yu-inline[data-formula] svg { max-width: 100%; height: auto !important }
+main .yu-inline .yu-piece { max-width: 100% }
+.yu-inline + wbr + .yu-inline { margin-inline-start: .22em }
+.yu-inline.yu-flow { display: inline; white-space: normal; line-height: inherit }
+main .reading-content table { position: relative }
+@media screen {
+  /* The table can scroll within the column. Keep words and typeset
+     formulas legible even when several columns share a narrow screen. */
+  main .reading-content table { overflow-wrap: normal; word-break: normal }
+  main .reading-content th:lang(ja) { word-break: keep-all }
+  main .reading-content table :is(.yu-inline, .yu-inline .yu-piece, .yu-inline[data-formula] svg) {
+    max-inline-size: none; max-width: none;
+  }
+}
+
+/* A break can only occur at a typeset cut. No space is added when two
+   consecutive pieces are on the same line. */
+.yu-display .yu-single {
+  display: flex; flex-wrap: wrap; gap: .56em .8em;
+  align-items: center; justify-content: center; max-inline-size: 100%;
+}
+.yu-set .yu-flow { display: flex; flex-wrap: wrap; justify-content: center; row-gap: .56em }
+.yu-set .yu-flow > .yu-piece { flex: none }
+.yu-set .yu-flow > math { position: absolute }
+.yu-number { grid-column: 1 / -1; justify-self: end; font-family: serif; font-size: .85em; line-height: 1.2 }
+.yu-set .yu-number { margin-inline-start: .6em }
+.yu-display .yu-number { margin-inline-start: auto }
+.yu-display .yu-aligned:has(.yu-flow) { max-inline-size: 100%; grid-template-columns: max-content minmax(0, 1fr) }
+.yu-aligned .yu-rhs.yu-flow { justify-content: flex-start; max-width: 100%; box-sizing: border-box }
+@supports (font-size: 1cqi) {
+  .yu-display .yu-set { font-size: clamp(.8rem, 97cqi / var(--measure), 1.21rem) }
+  .yu-display .yu-single {
+    --min-size: min(1.08rem, 97cqi / var(--longest));
+    font-size: clamp(var(--min-size), 97cqi / var(--measure), 1.21rem);
+  }
+}
+@container (max-width: 32rem) {
+  .yu-display .yu-four { grid-template-columns: repeat(2, max-content); font-size: 1.08rem }
+  .yu-four .yu-lhs2 { grid-column: 1; padding-inline-start: 0 }
+  .yu-four .yu-rhs2 { grid-column: 2 }
+  .yu-display[data-tex] .yu-aligned:has(.yu-flow, .yu-rhs + .yu-rhs) {
+    display: flex; flex-wrap: wrap; align-items: baseline; max-inline-size: 100%;
+    font-size: min(1.08rem, 91cqi / var(--longest));
+  }
+  .yu-display[data-tex] .yu-aligned .yu-rhs + .yu-rhs { flex-basis: 100%; padding-inline-start: .75em }
+}
+@media screen and (max-width: 355px) {
+  main .yu-display { margin-inline: -.36rem }
+}
+@media print {
+  .yu-display { overflow: visible }
+  .yu-text { display: none }
+}

@@ -1,0 +1,32 @@
+/* Figures, plots and equations only. Typography, colors, margins and
+   widths stay with site.css and each topic's own style.css. */
+/* The boxes that these topics already drew around displayed equations. */
+:is(.gaussian-page, .ricci-page, .cd-page) .yu-display {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .85rem 1rem;
+  margin-block: 1rem;
+  background: var(--paper);
+}
+:is(.ricci-page, .cd-page) .yu-display { padding: .9rem .65rem; background: var(--wash) }
+.paper-demo { margin: 1.75rem 0 0; break-inside: avoid }
+.paper-demo figcaption { font-weight: 600; margin-bottom: .7rem }
+.paper-demo iframe { display: block; width: 100%; height: 312px; border: 0 }
+@media screen and (max-width: 38rem) {
+  main .reading-content .yu-display { margin-inline: -.55rem; max-width: none }
+  :is(.gaussian-page, .ricci-page, .cd-page) .yu-display { padding-inline: .25rem }
+}
+@media print {
+  figure, canvas, svg, .yu-display, .chart-wrap, .initial-plot { break-inside: avoid }
+  .yu-display, main.shell .yu-display { overflow: visible }
+  main .yu-display .yu-set { font-size: 1.12rem }
+  .paper-demo iframe { height: 240px }
+  .paper-demo figcaption { margin-bottom: 0 }
+}
+.initial-plot {position:relative;display:block;min-width:0;break-inside:avoid}
+.initial-plot canvas[width] + picture {display:none}
+.initial-plot picture {position:absolute;inset:0;pointer-events:none}
+.initial-plot picture img {display:block;object-fit:contain;width:100%;height:100%;max-width:none}
+.initial-plot:has(#fanCanvas) {margin-top:.8rem}
+.ricci-page .initial-plot #fanCanvas {margin-top:0}

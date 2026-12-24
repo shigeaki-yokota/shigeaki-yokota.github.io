@@ -125,7 +125,6 @@ p { margin: .6rem 0 1rem; }
   margin: 1rem 0; padding-left: 1rem;
   border-left: 2px solid var(--quote-line); color: var(--quote);
 }
-.reading-content .katex-display { overflow-x: auto; overflow-y: hidden; padding: .5rem 0; }
 /* Use a real four-per-em space so link underlines continue through the gap. */
 .japanese-european-space { display: inline; }
 .japanese-european-space::before { content: "\2005"; }

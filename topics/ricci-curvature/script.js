@@ -286,10 +286,8 @@ function drawEntropy(){
 }
 if(entropyK)entropyK.addEventListener('input',()=>activateDemo('entropy',drawEntropy));
 const demos={curve:drawCurve,fan:drawFan,surface:drawSurface,ricci:drawRicci};
-for(const [name,draw] of Object.entries(demos))activateDemo(name,draw);
 function redrawActive(){for(const name of activeDemos)demos[name]?.();}
 window.addEventListener('resize',redrawActive);
 if(typeof MutationObserver!=='undefined'){const observer=new MutationObserver(redrawActive);for(const target of [document.documentElement,document.body])observer.observe(target,{attributes:true,attributeFilter:['class','data-theme']});}
 if(typeof matchMedia==='function')matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',redrawActive);
-// Draw each useful default state once; controls redraw only their own demo.
 })();

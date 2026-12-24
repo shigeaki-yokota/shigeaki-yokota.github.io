@@ -82,9 +82,7 @@ for(const id of ['clipTheta','clipR','clipS','clipAngle','clipN'])byId(id).addEv
 bindPresets('[data-dimension-preset]',data=>{slider.value=data.dimensionPreset;activateDemo('distribution',draw);});
 bindPresets('[data-clip-preset]',data=>{for(const [key,id] of [['theta','clipTheta'],['r','clipR'],['s','clipS'],['angle','clipAngle'],['n','clipN']])if(data[key]!==undefined)byId(id).value=data[key];activateDemo('clipping',drawClipping);});
 function redrawActive(){if(activeDemos.has('distribution'))draw();if(activeDemos.has('clipping'))drawClipping();}
-activateDemo('distribution',draw);activateDemo('clipping',drawClipping);
 window.addEventListener('resize',redrawActive);
 if(typeof MutationObserver!=='undefined'){const observer=new MutationObserver(redrawActive);for(const target of [document.documentElement,document.body])observer.observe(target,{attributes:true,attributeFilter:['class','data-theme']});}
 if(typeof matchMedia==='function')matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',redrawActive);
-// Draw the fixed-size sample and clipping schematic once; later updates follow controls.
 })();
