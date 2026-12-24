@@ -1,0 +1,125 @@
+/* The existing site's document, figures, exercises and colour theme remain intact. */
+:root {
+  --desk: #edf0f1;
+  --paper-accent: #22655a;
+  --paper-edge: #d6dedc;
+  --shadow: 0 2px 4px #1a2a2910, 0 14px 32px #1a2a2906;
+  scroll-padding-top: 4.4rem;
+  scroll-behavior: auto;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root { --desk: #101215; --paper-accent: #97decc; --paper-edge: #40474a; --shadow: none }
+}
+@media screen {
+  .paper-trial { background: var(--page); color: var(--paper-accent); font-size: .88rem }
+  .paper-trial .shell { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:.65rem 0; align-items:baseline; width:min(100% - 2rem,870px) }
+  .paper-trial a:last-child { margin-inline-start: auto }
+  .paper-trial span { font-weight: 600 }
+  body { background: var(--desk) }
+  .site-header { background: var(--page); padding: 1.2rem 0 .9rem }
+  .site-header .reader-header { margin-bottom: .35rem }
+  .site-header .site-options { align-self: center }
+  .site-header .reader-header { flex-direction: row }
+  .site-header .shell, .site-footer .shell, .paper-bar .shell { width: min(100% - 2rem, 870px) }
+  main.shell {
+    max-width: 870px; width: min(100% - 2rem, 870px); padding: clamp(1rem, 5vw, 3.5rem);
+    margin: 1.4rem auto 2rem; border: 1px solid var(--paper-edge);
+    background: var(--page); box-shadow: var(--shadow);
+  }
+  main.shell h1 { letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere }
+  main.shell h2 { letter-spacing: -.01em; overflow-wrap: anywhere }
+  main.shell article { overflow-wrap: anywhere; min-width: 0 }
+  main.shell .reading-content { font-size: 1.02rem; line-height: 1.94 }
+  main.shell .reading-content p { margin-block: .9rem }
+  .paper-bar:not([hidden]) {
+    position: sticky; top: 0; z-index: 5; padding: .55rem 0;
+    background: var(--page); border-bottom: 1px solid var(--paper-edge);
+  }
+  .paper-bar::after {
+    position: absolute; background: var(--paper-accent); height: 2px;
+    width: var(--progress, 0); bottom: -1px; left: 0; content: "";
+  }
+  .paper-bar .shell, #paper-math form {
+    display: flex; align-items: center; gap: .45rem;
+  }
+  .paper-bar button, #paper-math button, .paper-bar select, button.paper-zoom {
+    color: var(--text); background: var(--page); border: 1px solid var(--line);
+    border-radius: .32rem; font: inherit; font-size: .82rem; line-height: 1.4;
+    cursor: pointer; padding: .35rem .68rem; white-space: nowrap;
+  }
+  .paper-bar [hidden] { display: none }
+  .paper-bar select { flex: 1 1 0; min-width: 0; text-overflow: ellipsis; padding-right: 1.3rem }
+  #paper-count { font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--muted) }
+  #paper-print { background: var(--paper-accent); color: var(--page); border-color: transparent }
+  .paper-bar button:disabled { opacity: .35; cursor: default }
+  .paper-bar button:enabled:hover, #paper-math button:hover, button.paper-zoom:hover {
+    border-color: var(--paper-accent);
+  }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+  button.paper-zoom {
+    position: relative; float: right; margin: .63rem 0 0 .4rem; line-height: 1; padding: .32rem;
+    font-size: .94rem; color: var(--paper-accent); background: var(--surface);
+  }
+  #paper-math {
+    max-width: min(96vw, 74rem); max-height: 84vh; padding: 1.35rem; border: 1px solid var(--paper-edge);
+    background: var(--page); color: var(--text); box-shadow: var(--shadow); border-radius: .65rem;
+  }
+  #paper-math::backdrop { background: #0c232890 }
+  #paper-math form { justify-content: space-between; font-size: .88rem }
+  .paper-formula { padding: 1.4rem 0; text-align: center; font-size: 1.35rem; overflow: auto }
+  #paper-math pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface);
+    margin: 0; font-size: .86rem; line-height: 1.6; padding: .8rem 1rem; user-select: all }
+}
+.paper-demo { margin: 1.75rem 0 0; break-inside: avoid }
+.paper-demo figcaption { font-weight: 600; margin-bottom: .7rem }
+.paper-demo iframe { display: block; width: 100%; height: 312px; background: white; border: 0; border-radius: .85rem }
+@media screen and (max-width: 48rem) {
+  /* A long, unbreakable inline base can be wider than the whole
+     paragraph. Keep its own scroll area and the KaTeX baseline. */
+  .reading-content :not(.katex-display) > .katex {
+    position: relative; display: inline-block; max-width: 100%; vertical-align: middle;
+    padding-block: .14em; margin-block: -.14em; overflow-x: auto;
+  }
+}
+@media screen and (max-width: 38rem) {
+  main.shell { width: 100%; margin: .65rem 0 1rem; padding: 1.4rem 1rem; border-inline: none }
+  .paper-bar .shell { width: calc(100% - 1.1rem); gap: .3rem; flex-wrap: wrap }
+  .paper-bar button { font-size: .78rem; padding-inline: .5rem }
+  .paper-bar select { flex-basis: 100%; order: 6; padding-block: .25rem }
+  #paper-next { margin-right: auto }
+  :root { scroll-padding-top: 6rem }
+  .site-header .reader-header, .site-header .home-heading { gap: .25rem }
+  main.shell .reading-content { font-size: 1rem }
+}
+@media screen and (max-width: 20rem) {
+  .paper-bar .shell { gap: .2rem }
+  .paper-bar button { padding-inline: .3rem }
+}
+@media print {
+  @page {
+    size: A4; margin: 19mm 17mm 21mm;
+    @bottom-center { content: counter(page) "  /  " counter(pages); font: 9pt sans-serif; color: #596564 }
+  }
+  :root { color-scheme: light; font-size: 10.5pt; line-height: 1.6; background: white; color: black }
+  body { margin: 0 }
+  main.shell, .shell { width: 100%; max-width: none; padding: 0 }
+  .paper-trial, .paper-bar, .paper-zoom, #paper-math, .site-options, .skip-link, .site-footer, .back-link,
+  .site-header nav, .reader-header { display: none !important }
+  .site-header { padding: 0 }
+  h1, h2, h3, h4, summary, .eyebrow, figcaption { break-after: avoid }
+  main.shell :is(h1, h2, h3) { text-wrap: balance }
+  p, li { orphans: 3; widows: 3 }
+  figure, canvas, svg, .katex-display, .equation-card, tr, .chart-wrap { break-inside: avoid }
+  main.shell article { overflow-wrap: anywhere }
+  main.shell .katex-display { font-size: .91em; overflow: visible }
+  .paper-demo iframe { height: 270px }
+  main .reading-content .katex-display > .katex { white-space: normal }
+  main .reading-content .katex-display > .katex > .katex-html { white-space: normal }
+  .paper-demo figcaption { margin-bottom: 0 }
+}
+.initial-plot {position:relative;display:block;min-width:0;break-inside:avoid}
+.initial-plot canvas[width] + picture {display:none}
+.initial-plot picture {position:absolute;inset:0;pointer-events:none}
+.initial-plot picture img {display:block;object-fit:contain;width:100%;height:100%;max-width:none}
+.initial-plot:has(#fanCanvas) {margin-top:.8rem}
+.ricci-page .initial-plot #fanCanvas {margin-top:0}
