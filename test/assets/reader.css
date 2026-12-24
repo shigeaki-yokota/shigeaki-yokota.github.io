@@ -48,7 +48,11 @@
   figure, canvas, svg, .yu-display, .equation-card, tr, .chart-wrap { break-inside: avoid }
   main.shell article { overflow-wrap: anywhere }
   main.shell .yu-display { overflow: visible }
-  .paper-demo iframe { height: 270px }
+  /* Print the chosen values next to the plots and keep small tables together. */
+  main input[type="range"], main .preset-row, main .lab-presets, main .turn-row { display: none !important }
+  main :is(table, .control, .lab-control, .initial-plot) { break-inside: avoid }
+  main :is(.chart-wrap, .initial-plot) { break-after: avoid }
+  .paper-demo iframe { height: 240px }
   .paper-demo figcaption { margin-bottom: 0 }
 }
 @media screen and (max-width: 38rem) {
