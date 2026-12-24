@@ -21,29 +21,8 @@
   main.shell article { overflow-wrap: anywhere; min-width: 0 }
   main.shell .reading-content { font-size: 1.02rem; line-height: 1.94 }
   main.shell .reading-content p { margin-block: .9rem }
-  .paper-bar:not([hidden]) { padding-block: .4rem 0; }
-  .paper-bar .shell, #paper-math form {
-    display: flex; align-items: center; justify-content: flex-end; gap: .75rem;
-  }
-  .paper-bar button, #paper-math button {
-    color: var(--paper-accent); background: transparent; border: 1px solid transparent;
-    border-radius: .3rem; font: inherit; font-size: .82rem; line-height: 1.45;
-    cursor: pointer; padding: .3rem .45rem; white-space: nowrap;
-  }
-  .paper-bar [hidden] { display: none }
-  .paper-bar button:enabled:hover, #paper-math button:hover {
-    border-color: var(--paper-accent);
-  }
   button:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
-  #paper-math {
-    max-width: min(96vw, 74rem); max-height: 84vh; padding: 1.35rem; border: 0;
-    background: var(--page); color: var(--text); border-radius: .65rem;
-  }
-  #paper-math::backdrop { background: #0c232890 }
-  #paper-math form { justify-content: space-between; font-size: .88rem }
-  .paper-formula { padding: 1.4rem 0; text-align: center; font-size: 1.35rem; overflow: auto }
-  #paper-math pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface);
-    margin: 0; font-size: .86rem; line-height: 1.6; padding: .8rem 1rem; user-select: all }
+
 }
 .paper-demo { margin: 1.75rem 0 0; break-inside: avoid }
 .paper-demo figcaption { font-weight: 600; margin-bottom: .7rem }
@@ -60,7 +39,7 @@
   :root { color-scheme: light; font-size: 10.5pt; line-height: 1.6; background: white; color: black }
   body { margin: 0 }
   main.shell, .shell { width: 100%; max-width: none; padding: 0 }
-  .paper-trial, .paper-bar, .paper-zoom, #paper-math, .site-options, .skip-link, .site-footer, .back-link,
+  .paper-trial, .site-options, .skip-link, .site-footer, .back-link,
   .site-header nav, .reader-header { display: none !important }
   .site-header { padding: 0 }
   h1, h2, h3, h4, summary, .eyebrow, figcaption { break-after: avoid }
@@ -75,16 +54,6 @@
 @media screen and (max-width: 38rem) {
   main .reading-content .yu-display { margin-inline: -.55rem; max-width: none }
   main .reading-content :is(ul,ol) { padding-inline-start: 1.35rem }
-}
-@media screen {
-  .paper-formula .yu-set { display: grid; width: max-content; margin: auto; font-size: 1.75rem; white-space: nowrap }
-  .paper-formula .yu-set .yu-flow { flex-wrap: nowrap }
-  main .with-zoom { cursor: zoom-in; position: relative }
-  main .with-zoom:focus-within { outline: 2px solid var(--focus); outline-offset: 3px }
-  main .with-zoom > button.paper-zoom {
-    position: absolute; border: 0; background: none; inset: 0 auto auto 0;
-    width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%);
-  }
 }
 @media print {
   .yu-display { overflow: visible; margin-block: .9rem }

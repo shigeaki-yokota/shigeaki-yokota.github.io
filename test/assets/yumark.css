@@ -1,6 +1,5 @@
 /* The drawing and the accessible MathML occupy one position. The page
    contains only the glyphs used here, with no external font requests. */
-svg.yu-glyphs { position: absolute; inline-size: 0; block-size: 0; pointer-events: none }
 .yu-display {
   display: block; container-type: inline-size; overflow-x: auto; padding: .48rem 0;
   margin-block: 1.2rem; text-align: start; color: inherit; break-inside: avoid;
@@ -16,15 +15,35 @@ svg.yu-glyphs { position: absolute; inline-size: 0; block-size: 0; pointer-event
 .yu-lhs2 { grid-column: 3; padding-inline-start: 1.2em; justify-self: end }
 .yu-rhs2 { grid-column: 4; padding-inline-start: .278em }
 .yu-both { grid-column: 1 / -1; justify-self: center }
-[data-formula] { display: inline-block; position: relative; line-height: 0; white-space: nowrap }
+[data-formula], .yu-piece { display: inline-block; position: relative; line-height: 0; white-space: nowrap; cursor: text }
 [data-formula] > math {
-  position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  display: inline-block; width: 0; height: 0; overflow: hidden; clip-path: inset(50%);
+  pointer-events: none; user-select: none;
 }
-main [data-formula] > svg, #paper-math [data-formula] > svg {
+[data-formula] > math * { display: inline }
+/* A single line of selectable text shares the SVG's advance. Keep it in
+   the line box so a paragraph copies with no breaks around inline math. */
+.yu-text {
+  display: inline-block; position: relative; width: 100%; margin-inline-end: -100%; height: 0;
+  vertical-align: baseline; container-type: inline-size; white-space: pre; line-height: 0;
+  direction: ltr; text-align: left; text-indent: 0;
+  word-spacing: 0; color: transparent; user-select: text; cursor: text; forced-color-adjust: none;
+}
+/* Adjacent selection positions are one grapheme apart. Compress the
+   advance of fallback fonts, which varies between Japanese and Latin. */
+.yu-text > span {
+  display: inline-block; position: relative; width: 0; top: var(--dy,0); font: 1em/0 monospace;
+  letter-spacing: calc(10000cqi / var(--n) - 1ch); transform-origin: 0 0;
+  transform: scale(.01,var(--sy,1)); user-select: text;
+}
+.yu-text > span::selection { color: transparent; background: rgba(78,146,236,.4) }
+main [data-formula] svg[aria-hidden] {
   display: inline; margin: 0; padding: 0; max-width: none; overflow: visible; fill: currentColor;
+  pointer-events: none; user-select: none;
 }
 .yu-inline { margin-inline: .065em; font-size: 1.075em; max-inline-size: 100% }
-main .yu-inline[data-formula] > svg { max-width: 100%; height: auto !important }
+main .yu-inline[data-formula] svg { max-width: 100%; height: auto !important }
+main .yu-inline .yu-piece { max-width: 100% }
 .yu-inline + wbr + .yu-inline { margin-inline-start: .22em }
 .yu-inline.yu-flow { display: inline; white-space: normal; line-height: inherit }
 main .reading-content table { position: relative }
@@ -36,7 +55,8 @@ main .reading-content table { position: relative }
   align-items: center; justify-content: center; max-inline-size: 100%;
 }
 .yu-set .yu-flow { display: flex; flex-wrap: wrap; justify-content: center; row-gap: .56em }
-.yu-set .yu-flow > svg { flex: none }
+.yu-set .yu-flow > .yu-piece { flex: none }
+.yu-set .yu-flow > math { position: absolute }
 .yu-number { grid-column: 1 / -1; justify-self: end; font-family: serif; font-size: .85em; line-height: 1.2 }
 .yu-set .yu-number { margin-inline-start: .6em }
 .yu-display .yu-number { margin-inline-start: auto }
@@ -64,4 +84,5 @@ main .reading-content table { position: relative }
 }
 @media print {
   .yu-display { overflow: visible }
+  .yu-text { display: none }
 }
