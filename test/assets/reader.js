@@ -22,7 +22,7 @@
   id("paper-print").onclick = () => window.print();
   const dialog = id("paper-math");
   const label = dialog.getAttribute("aria-label");
-  for (const formula of main.querySelectorAll(".katex-display, .yu-display")) {
+  for (const formula of main.querySelectorAll(".yu-display")) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "paper-zoom";
@@ -34,10 +34,10 @@
     formula.append(button);
     formula.onclick = event => {
       if (event.target !== button && getSelection()?.isCollapsed === false) return;
-      const display = formula.querySelector(".katex, .yu-set").cloneNode(true);
+      const display = formula.querySelector(".yu-set").cloneNode(true);
       dialog.querySelector(".paper-formula").replaceChildren(display);
       const source = dialog.querySelector("pre");
-      source.textContent = display.querySelector("annotation")?.textContent ?? "";
+      source.textContent = formula.dataset.tex?.trim() ?? "";
       source.hidden = !source.textContent;
       dialog.showModal();
       dialog.querySelector(".paper-formula").scrollLeft = 0;
