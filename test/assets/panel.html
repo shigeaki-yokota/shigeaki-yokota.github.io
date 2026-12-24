@@ -30,6 +30,8 @@ math:has(mo.brace,mo[stretchy=true]:first-child){font-family:'STIX Two Math','As
 mo[form=prefix]{font-family:var(--body,serif);font-style:normal;white-space:pre}
 mtext{font-family:var(--body,serif);white-space:pre}
 mtable[columnalign=left]>mtr>mtd{text-align:left}
+mtable[columnalign="right left"]>mtr>mtd:first-child{text-align:right;padding-right:0}
+mtable[columnalign="right left"]>mtr>mtd:last-child{text-align:left;padding-left:0}
 .multline{margin:.8em 0;overflow-x:auto;overflow-y:hidden;padding-block:.45em;break-inside:avoid}
 .multline>:is(math,[data-formula]){display:block;width:max-content;margin:.4em auto}
 .multline>:is(math,[data-formula]):first-child{margin-left:0}
