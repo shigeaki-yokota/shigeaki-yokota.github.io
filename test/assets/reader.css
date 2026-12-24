@@ -4,7 +4,7 @@
   --paper-accent: #22655a;
   --paper-edge: #d6dedc;
   --shadow: 0 2px 4px #1a2a2910, 0 14px 32px #1a2a2906;
-  scroll-padding-top: 4.4rem;
+  scroll-padding-top: 1rem;
   scroll-behavior: auto;
 }
 @media screen and (prefers-color-scheme: dark) {
@@ -31,35 +31,21 @@
   main.shell article { overflow-wrap: anywhere; min-width: 0 }
   main.shell .reading-content { font-size: 1.02rem; line-height: 1.94 }
   main.shell .reading-content p { margin-block: .9rem }
-  .paper-bar:not([hidden]) {
-    position: sticky; top: 0; z-index: 5; padding: .55rem 0;
-    background: var(--page); border-bottom: 1px solid var(--paper-edge);
-  }
-  .paper-bar::after {
-    position: absolute; background: var(--paper-accent); height: 2px;
-    width: var(--progress, 0); bottom: -1px; left: 0; content: "";
-  }
+  .paper-bar:not([hidden]) { padding-block: .4rem 0; }
   .paper-bar .shell, #paper-math form {
-    display: flex; align-items: center; gap: .45rem;
+    display: flex; align-items: center; justify-content: flex-end; gap: .75rem;
   }
-  .paper-bar button, #paper-math button, .paper-bar select, button.paper-zoom {
-    color: var(--text); background: var(--page); border: 1px solid var(--line);
-    border-radius: .32rem; font: inherit; font-size: .82rem; line-height: 1.4;
-    cursor: pointer; padding: .35rem .68rem; white-space: nowrap;
+  .paper-bar button, #paper-math button {
+    color: var(--paper-accent); background: transparent; border: 1px solid transparent;
+    border-radius: .3rem; font: inherit; font-size: .82rem; line-height: 1.45;
+    cursor: pointer; padding: .3rem .45rem; white-space: nowrap;
   }
   .paper-bar [hidden] { display: none }
-  .paper-bar select { flex: 1 1 0; min-width: 0; text-overflow: ellipsis; padding-right: 1.3rem }
-  #paper-count { font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--muted) }
-  #paper-print { background: var(--paper-accent); color: var(--page); border-color: transparent }
-  .paper-bar button:disabled { opacity: .35; cursor: default }
-  .paper-bar button:enabled:hover, #paper-math button:hover, button.paper-zoom:hover {
+  .paper-bar + dialog:not([open]) + main.shell { margin-top: .4rem; }
+  .paper-bar button:enabled:hover, #paper-math button:hover {
     border-color: var(--paper-accent);
   }
   button:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
-  button.paper-zoom {
-    position: relative; float: right; margin: .63rem 0 0 .4rem; line-height: 1; padding: .32rem;
-    font-size: .94rem; color: var(--paper-accent); background: var(--surface);
-  }
   #paper-math {
     max-width: min(96vw, 74rem); max-height: 84vh; padding: 1.35rem; border: 1px solid var(--paper-edge);
     background: var(--page); color: var(--text); box-shadow: var(--shadow); border-radius: .65rem;
@@ -73,27 +59,10 @@
 .paper-demo { margin: 1.75rem 0 0; break-inside: avoid }
 .paper-demo figcaption { font-weight: 600; margin-bottom: .7rem }
 .paper-demo iframe { display: block; width: 100%; height: 312px; background: white; border: 0; border-radius: .85rem }
-@media screen and (max-width: 48rem) {
-  /* A long, unbreakable inline base can be wider than the whole
-     paragraph. Keep its own scroll area and the KaTeX baseline. */
-  .reading-content :not(.katex-display) > .katex {
-    position: relative; display: inline-block; max-width: 100%; vertical-align: middle;
-    padding-block: .14em; margin-block: -.14em; overflow-x: auto;
-  }
-}
 @media screen and (max-width: 38rem) {
   main.shell { width: 100%; margin: .65rem 0 1rem; padding: 1.4rem 1rem; border-inline: none }
-  .paper-bar .shell { width: calc(100% - 1.1rem); gap: .3rem; flex-wrap: wrap }
-  .paper-bar button { font-size: .78rem; padding-inline: .5rem }
-  .paper-bar select { flex-basis: 100%; order: 6; padding-block: .25rem }
-  #paper-next { margin-right: auto }
-  :root { scroll-padding-top: 6rem }
   .site-header .reader-header, .site-header .home-heading { gap: .25rem }
   main.shell .reading-content { font-size: 1rem }
-}
-@media screen and (max-width: 20rem) {
-  .paper-bar .shell { gap: .2rem }
-  .paper-bar button { padding-inline: .3rem }
 }
 @media print {
   @page {
@@ -111,11 +80,131 @@
   p, li { orphans: 3; widows: 3 }
   figure, canvas, svg, .katex-display, .equation-card, tr, .chart-wrap { break-inside: avoid }
   main.shell article { overflow-wrap: anywhere }
-  main.shell .katex-display { font-size: .91em; overflow: visible }
+  main.shell .katex-display { overflow: visible }
   .paper-demo iframe { height: 270px }
-  main .reading-content .katex-display > .katex { white-space: normal }
-  main .reading-content .katex-display > .katex > .katex-html { white-space: normal }
   .paper-demo figcaption { margin-bottom: 0 }
+}
+/* The SVG and the accessible MathML share the same position. The grid's
+   measure comes from the actual glyph runs, in em at the typesetter's size. */
+svg.yu-glyphs { position: absolute; inline-size: 0; block-size: 0; pointer-events: none }
+.yu-display {
+  container-type: inline-size; overflow-x: auto; padding: .48rem 0;
+  margin-block: 1.2rem; text-align: start; color: inherit; break-inside: avoid;
+}
+.yu-set {
+  display: grid; inline-size: max-content; grid-template-columns: max-content max-content;
+  row-gap: .68em; align-items: baseline; margin-inline: auto; line-height: 1;
+  font-size: 1.21rem;
+}
+@supports (font-size: 1cqi) {
+  .yu-display .yu-set { font-size: clamp(.83rem, 97cqi / var(--measure), 1.21rem) }
+}
+[data-formula] { display: inline-block; position: relative; line-height: 0; white-space: nowrap }
+[data-formula] > math {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+main [data-formula] > svg, #paper-math [data-formula] > svg {
+  display: inline; margin: 0; padding: 0; max-width: none; overflow: visible;
+}
+.yu-lhs { grid-column: 1; justify-self: end }
+.yu-rhs { grid-column: 2; justify-self: start; padding-inline-start: .278em }
+.yu-both { grid-column: 1 / -1; justify-self: center }
+.yu-inline { margin-inline: .065em; font-size: 1.075em; max-inline-size: 100% }
+main .yu-inline[data-formula] > svg { max-width: 100%; height: auto !important }
+.yu-inline + wbr + .yu-inline { margin-inline-start: .22em }
+@media screen and (max-width: 355px) {
+  main .yu-display { margin-inline: -.36rem }
+}
+/* Absolute MathML copies stay inside their table's own scrolling box. */
+main .reading-content table { position: relative }
+main .reading-content .katex > .katex-mathml { left: 0; top: 0 }
+/* Keep the original expositions' math trees and TeX available. KaTeX puts
+   possible breaks between .base runs and ordinarily positions .tag on top
+   of the last run. Give the number the same line-breaking rules as a run. */
+main .reading-content .katex-display {
+  container-type: inline-size;
+  margin-block: 1.1rem; padding: .55rem 0; max-width: 100%; text-align: start;
+}
+main .reading-content .katex-display > .katex {
+  width: fit-content; min-width: 100%; text-align: center; white-space: normal;
+  font-size: 1.2rem;
+}
+main .reading-content .katex-display > .katex > .katex-html {
+  display: flex; align-items: baseline; justify-content: center;
+  flex-wrap: wrap; row-gap: .54em;
+}
+main .reading-content .katex-display > .katex > .katex-html > .tag,
+.paper-formula .katex > .katex-html > .tag {
+  position: static; margin-inline-start: .8em; font-size: .9em;
+}
+main .reading-content :not(.katex-display) > .katex { font-size: 1.13em }
+@supports (font-size: 1cqi) {
+  /* Fit a short expression on a single line. For longer ones, scale only
+     as much as the longest indivisible part needs, then wrap. */
+  main .reading-content .katex-display > .katex {
+    --minimum: clamp(.76rem, 97cqi / var(--longest), 1.08rem);
+    font-size: clamp(var(--minimum), 97cqi / var(--natural), 1.21rem);
+  }
+}
+@container (max-width: 26rem) {
+  main .reading-content .katex-display > .katex[style*="--stacked:"] {
+    font-size: clamp(.84rem, 97cqi / var(--stacked), 1.13rem);
+  }
+  main .katex-display .katex[style*="--stacked:"] .katex-html > .base > .strut { display: none }
+  main .katex-display .katex[style*="--stacked:"] .base > .mord > .mtable {
+    display: inline-flex; flex-direction: column; text-align: start; vertical-align: middle;
+  }
+  main .katex-display .katex[style*="--stacked:"] .mtable > .col-align-r { height: 1.65em }
+  main .katex-display .katex[style*="--stacked:"] .mtable > .col-align-l { padding-inline-start: .8em }
+  /* Reclaim two em of column padding on the three-column density table. */
+  main .katex-display > .katex:has(.mtable > .vertical-separator) {
+    font-size: clamp(.76rem, 97cqi / (var(--longest) - 2), 1.14rem);
+  }
+  main .katex-display .mtable:has(> .vertical-separator) > .arraycolsep { width: .25em !important }
+  main .katex-display .mtable:has(> .vertical-separator) > .arraycolsep:is(:first-child,:last-child) {
+    width: 0 !important;
+  }
+}
+/* A wide pair separated by an explicit double quad can stack at the comma. */
+@container (max-width: 29rem) {
+  main .katex-display > .katex:has(> .katex-html > .base > .mpunct + .mspace[style="margin-right:2em;"]) {
+    font-size: clamp(.85rem, 5.9cqi, 1.15rem);
+  }
+  main .katex-display > .katex > .katex-html > .base > .mpunct + .mspace[style="margin-right:2em;"] {
+    display: block; height: .55em;
+  }
+}
+@media screen and (max-width: 38rem) {
+  main .reading-content .katex-display { margin-inline: -.55rem; max-width: none }
+  main .reading-content :is(ul,ol) { padding-inline-start: 1.35rem }
+  main .reading-content :is(li,p):has(.katex[style]) { container-type: inline-size }
+  main .reading-content :not(.katex-display) > .katex[style] {
+    position: relative; display: inline-block; max-width: 100%; vertical-align: middle;
+    font-size: clamp(.73rem, 95cqi / var(--longest), 1.13em);
+    padding: .14em .17em; margin: -.14em -.17em; overflow-x: auto;
+  }
+}
+@container (max-width: 23rem) {
+  main .reading-content :not(.katex-display) > .katex[style]:has(> .katex-html > .base > .mpunct + .mspace:not([style])) {
+    font-size: 1em;
+  }
+  main .reading-content :not(.katex-display) > .katex[style] > .katex-html > .base > .mpunct + .mspace:not([style]) {
+    display: block; height: .34em; line-height: 0;
+  }
+}
+@media screen {
+  .paper-formula :is(.katex, .yu-set) { display: block; width: max-content; margin: auto; font-size: 1.75rem; white-space: nowrap }
+  .paper-formula .yu-set { display: grid }
+  main .with-zoom { cursor: zoom-in; position: relative }
+  main .with-zoom:focus-within { outline: 2px solid var(--focus); outline-offset: 3px }
+  main .with-zoom > button.paper-zoom {
+    position: absolute; border: 0; background: none; inset: 0 auto auto 0;
+    width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%);
+  }
+}
+@media print {
+  .yu-display { overflow: visible; margin-block: .9rem }
+  main .yu-display .yu-set { font-size: 1.12rem }
 }
 .initial-plot {position:relative;display:block;min-width:0;break-inside:avoid}
 .initial-plot canvas[width] + picture {display:none}
