@@ -20,17 +20,20 @@
 [data-formula] > math {
   position: absolute; left: 0; top: 0; display: inline-block; width: 0; height: 0;
   overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
-  pointer-events: none; user-select: none;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
 }
 [data-formula] > math * { display: inline }
 /* A single line of selectable text shares the SVG's advance. Keep it in
-   the line box so a paragraph copies with no breaks around inline math. */
+   the line box so a paragraph copies with no breaks around inline math.
+   WebKit drops text from a clipped zero-height box, so keep 1px and
+   offset it in the margin. */
 .yu-text {
-  display: inline-block; position: relative; width: 100%; margin-inline-end: -100%; height: 0;
+  display: inline-block; position: relative; width: 100%; margin-inline-end: -100%;
+  height: 1px; margin-bottom: -1px;
   vertical-align: baseline; container-type: inline-size; white-space: pre; line-height: 0;
   direction: ltr; text-align: left; text-indent: 0;
   overflow-x: clip; overflow-y: visible; overflow-clip-margin: 1px;
-  word-spacing: 0; color: transparent; user-select: text; cursor: text; forced-color-adjust: none;
+  word-spacing: 0; color: transparent; -webkit-user-select: text; user-select: text; cursor: text; forced-color-adjust: none;
 }
 /* Compress only the selection text to minimize fallback font differences.
    Leave the caret up to 46% of a cell (4.2px) at the start and 1.5px
@@ -43,12 +46,12 @@
   margin-top: -.89em; margin-bottom: -.26em;
   width: calc(10000% + 150px); height: 1.15em; font: 1em/1.15 monospace;
   text-indent: var(--yu-start); letter-spacing: calc((10000cqi - var(--yu-start)) / var(--n) - 1ch);
-  transform-origin: 0 50%; transform: scale(.01,var(--sy,1)); user-select: text;
+  transform-origin: 0 50%; transform: scale(.01,var(--sy,1)); -webkit-user-select: text; user-select: text;
 }
 .yu-text > span::selection { color: transparent; background: rgba(78,146,236,.4) }
 main [data-formula] svg[aria-hidden] {
   display: inline; margin: 0; padding: 0; max-width: none; overflow: visible; fill: currentColor;
-  pointer-events: none; user-select: none;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
 }
 .yu-inline { margin-inline: .065em; font-size: 1.075em; max-inline-size: 100% }
 main .yu-inline[data-formula] svg { max-width: 100%; height: auto !important }
@@ -56,6 +59,15 @@ main .yu-inline .yu-piece { max-width: 100% }
 .yu-inline + wbr + .yu-inline { margin-inline-start: .22em }
 .yu-inline.yu-flow { display: inline; white-space: normal; line-height: inherit }
 main .reading-content table { position: relative }
+@media screen {
+  /* The table can scroll within the column. Keep words and typeset
+     formulas legible even when several columns share a narrow screen. */
+  main .reading-content table { overflow-wrap: normal; word-break: normal }
+  main .reading-content th:lang(ja) { word-break: keep-all }
+  main .reading-content table :is(.yu-inline, .yu-inline .yu-piece, .yu-inline[data-formula] svg) {
+    max-inline-size: none; max-width: none;
+  }
+}
 
 /* A break can only occur at a typeset cut. No space is added when two
    consecutive pieces are on the same line. */
